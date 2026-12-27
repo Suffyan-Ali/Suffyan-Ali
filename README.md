@@ -4,6 +4,12 @@
 
 I am **Suffyan Ali**, a DevOps engineer with two years of hands-on Linux and DevOps experience. I managed **6–10 Linux servers** and automated routine checks with Python and Bash. During my internship at Al-Nafi, I built a Kubernetes development cluster on AWS EC2 with **one control plane and three workers**.
 
+## [Kubernetes fieldwork · 25 hands-on projects](https://github.com/Suffyan-Ali/Suffyan-Ali/blob/main/KUBERNETES.md)
+
+My labs pair a failure scenario with a diagram, runnable manifests and a test you can repeat on a laptop.
+
+[Recover a stalled rollout](https://github.com/Suffyan-Ali/k8s-rollout-rescue) · [Verify a backup restore](https://github.com/Suffyan-Ali/Suffyan-Ali/tree/main/kubernetes/k8s-restore-drill) · [Model GPU placement](https://github.com/Suffyan-Ali/Suffyan-Ali/tree/main/kubernetes/k8s-gpu-binpack) · [View cluster tests](https://github.com/Suffyan-Ali/Suffyan-Ali/actions/workflows/kubernetes-labs.yml)
+
 ## Selected engineering work
 
 **[Kubernetes deployment with Kustomize](https://github.com/Suffyan-Ali/kubernetes-gitops-automation)**  
