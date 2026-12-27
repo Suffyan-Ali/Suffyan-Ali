@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: orders
+  labels:
+    app: orders
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 3
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: orders
+    image: busybox:1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    imagePullPolicy: IfNotPresent
+    command:
+    - sh
+    - -ec
+    - |-
+      echo 'request=ord-72 status=accepted' > /work/events
+      exec sleep 3600
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 250m
+        memory: 96Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+    volumeMounts:
+    - name: work
+      mountPath: /work
+  - name: collector
+    image: busybox:1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    imagePullPolicy: IfNotPresent
+    command:
+    - sh
+    - -ec
+    - |-
+      until [ -s /work/events ]; do sleep 1; done
+      exec tail -n +1 -f /work/events
+    resources:
+      requests:
+        cpu: 10m
+        memory: 16Mi
+      limits:
+        cpu: 250m
+        memory: 96Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+    volumeMounts:
+    - name: work
+      mountPath: /work
+      readOnly: true
+  volumes:
+  - name: work
+    emptyDir: {}
