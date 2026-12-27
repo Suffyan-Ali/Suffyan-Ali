@@ -1,76 +1,31 @@
-<h1 align="center">Hi there, I am Suffyan Ali 👋</h1>
+![Suffyan Ali, DevOps Engineer working with Kubernetes, Linux and AWS](assets/compute.jpg)
 
-<p align="center">
-Ali
-Cloud DevOps Engineer | Kubernetes Specialist | CI/CD Pipelines & Security | Driving High Availability & Scalability in Cloud Solutions Infusing AI & ML into Cloud Operations | Innovating for Next-Gen Infrastructure
-  
-EduQual UK  Al Nafi international college 
-</p>
+[Connect on LinkedIn](https://www.linkedin.com/in/suffyanali) · Karachi, Pakistan · Open to remote work and relocation
 
-<p align="center">
-  <img src="https://img.shields.io/badge/DevOps-Tools-blue?logo=devops&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Cloud-Computing-blueviolet?logo=amazon-aws&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Cybersecurity-Secure-green?logo=datadog&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/AI-&-ML-grey?logo=python&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Linux-Administrator-critical?logo=linux&style=for-the-badge" />
-</p>
+I am **Suffyan Ali**, a DevOps engineer with two years of hands-on Linux and DevOps experience. I managed **6–10 Linux servers** and automated routine checks with Python and Bash. During my internship at Al-Nafi, I built a Kubernetes development cluster on AWS EC2 with **one control plane and three workers**.
 
----
+## Selected engineering work
 
-### 👨‍💻 About Me
+**[Kubernetes deployment with Kustomize](https://github.com/Suffyan-Ali/kubernetes-gitops-automation)**  
+The [root configuration](https://github.com/Suffyan-Ali/kubernetes-gitops-automation/blob/main/kustomization.yaml) groups a two-replica NGINX Deployment and a ClusterIP Service in one namespace. Follow the selectors from the Service to the Pods.
 
-I am a passionate cloud DevOps engineer diving deep into the intersection of:
-- **Linux Administration** for rock-solid infrastructure
-- **DevOps** to build scalable, automated, and high-availability systems
-- **Cloud Computing** for modern, on-demand architecture
-- **Cybersecurity** to defend against threats and enforce compliance
-- **Artificial Intelligence** to bring intelligence into IT operations (AIOps)
+**[Docker delivery pipeline](https://github.com/Suffyan-Ali/docker-cicd-demo)**  
+The [GitHub Actions workflow](https://github.com/Suffyan-Ali/docker-cicd-demo/blob/main/.github/workflows/docker.yml) tests a Node.js application and checks the running container’s health endpoint before the publish job.
 
-🔭 Currently working on:
-- CI/CD Pipelines with Jenkins, GitHub Actions, and Docker
-- Securing Linux servers using CIS Benchmarks & ISO 27001 standards
-- Threat detection & hunting using Elasticsearch & Kibana
-- Deploying containerized apps using Kubernetes
-- Exploring AIOps use-cases in cloud infrastructure
+**[Linux server reports](https://github.com/Suffyan-Ali/ansible-projects/tree/main/ansible-server-report-project)**  
+An [Ansible playbook](https://github.com/Suffyan-Ali/ansible-projects/blob/main/ansible-server-report-project/playbook.yml) runs a Python collector on remote hosts and retrieves a CSV from each machine.
 
----
+## Troubleshooting labs
 
-### 🧠 Technologies & Tools
+- [Four GPUs are free. Why is the Pod still Pending?](gpu-fit.md) Compare two node layouts using a [Python simulator](gpu_fit.py). No GPU is required.
+- [The Pods are Ready. Why is the Service unreachable?](service-selector.md) Trace a simulated selector mismatch through EndpointSlices.
 
-#### 🐧 Linux & Automation
-- Bash Scripting, Cron Jobs, SystemD, Log Rotation, LVM, Firewall
-- Ansible (Basics), Shell-based automation
+## Tools I use
 
-#### ☁️ Cloud & DevOps
-- Docker, Kubernetes, Git, GitHub Actions, Jenkins, Terraform (Basics)
-- AWS (EC2, S3, IAM, CLI), Cloud Security Concepts
+![Linux](assets/Linux.svg) ![Kubernetes](assets/Kubernetes.svg) ![AWS](assets/AWS.svg) ![CI/CD](assets/CI-CD.svg) ![Metrics](assets/Metrics.svg) ![Security](assets/Security.svg)
 
-#### 🔐 Cybersecurity
-- CISSP Topics | ISO 27001/17/18 | Vulnerability Assessment | SOC Practices
-- Log Analysis, Endpoint Hardening, Linux Security Tools
+- **Systems and cloud** — RHEL, Ubuntu, CentOS, Debian, AWS EC2, EKS, IAM and VPC
+- **Delivery** — Git, Docker, containerd, kubeadm, Jenkins, Terraform and Ansible
+- **Operations** — Prometheus, Grafana, Node Exporter, RBAC and network policies
 
-#### 🤖 AI/ML (AIOps Journey)
-- Python (Basics), Pandas, Jupyter, AI-powered Log Analysis
-- Researching AI for infrastructure monitoring & anomaly detection
-
----
-
-### 📂 Highlighted Projects
-- 🔧 `bash-automation-scripts`: Automating system tasks with custom Bash tools
-- 🐳 `dockerized-ci-pipeline`: Secure CI/CD pipeline using Docker & Jenkins
-- 📊 `linux-threat-hunting`: Real-time log analysis using Elasticsearch + Kibana
-- 🤖 `aiops-log-analyzer`: Prototype using ML to detect anomalies in system logs *(in progress)*
-
----
-
-### 📫 Let's Connect
-- 💼 [LinkedIn](https://www.linkedin.com/in/your-profile)  
-- 🌐 [GitHub](https://github.com/suffyan-ali)  
-- 📩 Email: suffyanali88@gmail.com.com  
-
----
-
-> ⚡ _"Learning is my constant, automation is my habit, and security is my responsibility."_
-
-
-
+I hold a bachelor’s degree in Artificial Intelligence Operations. My current interests include GPU scheduling and reliability for AI workloads on Kubernetes.
