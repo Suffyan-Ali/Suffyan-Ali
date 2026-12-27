@@ -1,0 +1,89 @@
+name: Kubernetes fieldwork
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/kubernetes-labs.yml
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - track: Deliver and recover
+            labs: k8s-rollout-rescue k8s-blue-green-switch k8s-readiness-drain k8s-config-projection k8s-artifact-gate
+          - track: Networking and access
+            labs: k8s-stateful-dns k8s-network-policy k8s-rbac-boundaries k8s-quota-guard k8s-restricted-admission
+          - track: Scheduling and reliability
+            labs: k8s-disruption-budget k8s-topology-spread k8s-pending-diagnostics k8s-hpa-planner k8s-restart-forensics
+          - track: Data and batch processing
+            labs: k8s-volume-survival k8s-restore-drill k8s-indexed-batch k8s-cron-replay k8s-log-sidecar
+          - track: AI infrastructure and observability
+            labs: k8s-slo-burn-rate k8s-gpu-binpack k8s-canary-analysis k8s-model-warmup k8s-inference-queue
+    name: ${{ matrix.track }}
+    steps:
+      - name: Create disposable two-worker cluster
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install PyYAML==6.0.3
+          curl --retry 3 -fsSL -o kind https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64
+          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  kind" | sha256sum --check
+          chmod +x kind
+          ./kind create cluster --name suffyan-labs --image kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed --wait 180s --config=- <<'CLUSTER'
+          kind: Cluster
+          apiVersion: kind.x-k8s.io/v1alpha4
+          nodes:
+          - role: control-plane
+          - role: worker
+          - role: worker
+          CLUSTER
+          kubectl wait --for=condition=Ready nodes --all --timeout=180s
+          kubectl -n kube-system rollout status deployment/coredns --timeout=120s
+      - name: Exercise each project and record its commit
+        env:
+          LABS: ${{ matrix.labs }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/venv/bin/activate"
+          failed=0
+          git clone --quiet --depth 1 --branch main https://github.com/Suffyan-Ali/Suffyan-Ali.git catalog
+          for project in $LABS; do
+            echo "::group::$project"
+            if [[ -d "catalog/kubernetes/$project" ]]; then
+              cp -R "catalog/kubernetes/$project" "$project"
+              rev=$(git -C catalog rev-parse HEAD)
+              url="https://github.com/Suffyan-Ali/Suffyan-Ali/tree/$rev/kubernetes/$project"
+            elif ! git clone -q --depth 1 --branch main "https://github.com/Suffyan-Ali/$project.git" "$project"; then
+              echo "::error::Could not clone $project"
+              failed=1
+              echo "::endgroup::"
+              continue
+            else
+              rev=$(git -C "$project" rev-parse HEAD)
+              url="https://github.com/Suffyan-Ali/$project/tree/$rev"
+            fi
+            cd "$project"
+            echo "$project $rev"
+            result=PASS
+            if ! timeout 330 python3 -u lab.py run; then
+              python3 lab.py inspect || true
+              echo "::error::$project did not pass"
+              result=FAIL
+              failed=1
+            fi
+            python3 lab.py clean || { failed=1; result=FAIL; }
+            echo "- $result [$project]($url)" >> "$GITHUB_STEP_SUMMARY"
+            cd ..
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Remove the temporary cluster
+        if: always()
+        run: |
+          if [[ -x ./kind ]]; then ./kind delete cluster --name suffyan-labs; fi
