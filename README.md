@@ -7,13 +7,13 @@ I am **Suffyan Ali**, a DevOps engineer with two years of hands-on Linux and Dev
 ## Selected engineering work
 
 **[Kubernetes deployment with Kustomize](https://github.com/Suffyan-Ali/kubernetes-gitops-automation)**  
-The [root configuration](https://github.com/Suffyan-Ali/kubernetes-gitops-automation/blob/main/kustomization.yaml) groups a two-replica NGINX Deployment and a ClusterIP Service in one namespace. Follow the selectors from the Service to the Pods.
+I use [automated checks](https://github.com/Suffyan-Ali/kubernetes-gitops-automation/blob/main/check-routing.sh) to catch two common routing errors before deployment. The test renders a two-replica NGINX application and rejects a mismatched Service selector or target port.
 
 **[Docker delivery pipeline](https://github.com/Suffyan-Ali/docker-cicd-demo)**  
-The [GitHub Actions workflow](https://github.com/Suffyan-Ali/docker-cicd-demo/blob/main/.github/workflows/docker.yml) tests a Node.js application and checks the running container’s health endpoint before the publish job.
+My [GitHub Actions workflow](https://github.com/Suffyan-Ali/docker-cicd-demo/blob/main/.github/workflows/docker.yml) builds a Node.js image once, runs it as a non-root user and tests its HTTP endpoints. An eligible release uses the same image that passed the checks.
 
 **[Linux server reports](https://github.com/Suffyan-Ali/ansible-projects/tree/main/ansible-server-report-project)**  
-An [Ansible playbook](https://github.com/Suffyan-Ali/ansible-projects/blob/main/ansible-server-report-project/playbook.yml) runs a Python collector on remote hosts and retrieves a CSV from each machine.
+My [Ansible playbook](https://github.com/Suffyan-Ali/ansible-projects/blob/main/ansible-server-report-project/report-safe.yml) writes a private CSV for each inventory alias. A repeatable localhost test checks the file permissions and confirms that a second run makes no changes.
 
 ## Troubleshooting labs
 
